@@ -14,6 +14,15 @@ export interface InventoryItem {
   status: Status;
   supplier: string;
   lastUpdated: string; // ISO date
+  tags?: string[];
+  accessibility_label?: string;
+}
+
+export interface InventoryResponse {
+  total: number;
+  page: number;
+  limit: number;
+  data: InventoryItem[];
 }
 
 export interface FiltersState {

@@ -41,8 +41,23 @@ const inventorySlice = createSlice({
         item.lastUpdated = new Date().toISOString();
       }
     },
+    deleteItems: (state, action: PayloadAction<string[]>) => {
+      const idsToDelete = new Set(action.payload);
+      state.items = state.items.filter((item) => !idsToDelete.has(item.id));
+    },
+    setItems: (state, action: PayloadAction<InventoryItem[]>) => {
+      state.items = action.payload;
+    },
+  },
+  extraReducers: (builder) => {
+    builder.addCase("selection/deleteSelected", (state, action: any) => {
+      if (action.payload) {
+        const idsToDelete = new Set(action.payload);
+        state.items = state.items.filter((item) => !idsToDelete.has(item.id));
+      }
+    });
   },
 });
 
-export const { updateStock, markAsDamaged, restock } = inventorySlice.actions;
+export const { updateStock, markAsDamaged, restock, deleteItems, setItems } = inventorySlice.actions;
 export default inventorySlice.reducer;

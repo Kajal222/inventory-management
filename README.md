@@ -75,9 +75,30 @@ The project follows a scalable folder structure:
 src/
   app/              # Next.js App Router (Layouts & Pages)
   components/       # React Components (Dashboard specific)
+  hooks/            # Custom reusable hooks
   store/            # Redux Store configuration
     slices/         # RTK Slices
     selectors/      # Memoized selectors
   lib/              # Utilities & Mock Data
   types/            # TypeScript Types
+```
+
+## 🎯 Follow-up Interview Talking Points
+
+For a deeper dive into the engineering decisions made during this project, please refer to the following documentation:
+
+- **[Architecture & Reusability](./docs/ARCHITECTURE.md)**: Details on component design, custom hooks (`useInventoryFilters`, `useBulkSelection`), and decoupling strategies.
+- **[State Logic & Stale Data](./docs/STATE_LOGIC.md)**: Explanation of how we handle rapid filter updates using debouncing and memoization to prevent UI flickering.
+- **[Performance & Scalability](./docs/PERFORMANCE.md)**: Technical breakdown of virtualization, selector optimization, and future production improvements.
+
+### Running Tests
+
+This project uses Jest and React Testing Library for unit testing.
+
+```bash
+# Run all tests
+npm run test
+
+# Run tests in watch mode
+npm run test:watch
 ```

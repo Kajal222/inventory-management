@@ -24,3 +24,13 @@ export function formatDate(dateString: string) {
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   return `${months[date.getUTCMonth()]} ${date.getUTCDate()}, ${date.getUTCFullYear()}`;
 }
+
+export function formatDateTime(dateString: string) {
+  const date = new Date(dateString);
+  const d = date.getUTCDate().toString().padStart(2, "0");
+  const mo = (date.getUTCMonth() + 1).toString().padStart(2, "0");
+  const y = date.getUTCFullYear();
+  const h = date.getUTCHours().toString().padStart(2, "0");
+  const m = date.getUTCMinutes().toString().padStart(2, "0");
+  return `${d}/${mo}/${y} ${h}:${m}`;
+}
